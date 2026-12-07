@@ -240,6 +240,9 @@ class Base_gui_class {
 		var canvas = document.getElementById('canvas_minipaint');
 		var ctx = canvas.getContext("2d");
 
+		var overlay_canvas = document.getElementById('canvas_minipaint_overlay');
+		var overlay_ctx = canvas.getContext("2d");
+
 		var wrapper = document.getElementById('main_wrapper');
 		var page_w = wrapper.clientWidth;
 		var page_h = wrapper.clientHeight;
@@ -252,6 +255,10 @@ class Base_gui_class {
 
 		config.visible_width = w;
 		config.visible_height = h;
+
+		overlay_canvas.width = page_w;
+		overlay_canvas.height = page_h;
+		overlay_ctx.clearRect(0, 0, page_w, page_h);
 
 		if(config.ZOOM >= 1) {
 			ctx.imageSmoothingEnabled = false;
@@ -305,11 +312,11 @@ class Base_gui_class {
 							   (window.parent !== window && window.parent.location.href.includes('comfy'));
 		
 		if (isComfyContext) {
-			// Если контекст ComfyUI, проверяем, не пришли ли уже размеры из буфера
-			// Или просто запрещаем менять размеры, если они больше стандартных превью
+			// If the context is ComfyUI, check if the dimensions have already arrived from the buffer
+			// Or we simply prohibit changing sizes if they are larger than standard previews
 			console.log("[BaseGUI] ComfyUI context. Preserving dimensions.");
 			
-			// Если config.WIDTH уже установлен (например, при повторной загрузке), не трогаем его
+			// If config.WIDTH is already set (for example, when rebooting), do not touch it
 			if (config.WIDTH > 100 && config.HEIGHT > 100) {
 				return; 
 			}

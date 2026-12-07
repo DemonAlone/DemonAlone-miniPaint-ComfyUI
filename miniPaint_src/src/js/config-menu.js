@@ -619,6 +619,10 @@ const menuDefinition = [
 					{
 						name: 'SQUOOSH - Compress and Compare Images',
 						href: 'https://squoosh.app'
+					},
+					{
+						name: 'OPENGRAPHICA - Image Editor',
+						href: 'https://opengraphica.com'
 					}
 				]
 			},
