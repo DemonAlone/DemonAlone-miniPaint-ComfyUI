@@ -63,7 +63,11 @@ jobs:
           name: Release v${{ steps.get_version.outputs.version }}
           generate_release_notes: true
 
-      # 6. Publish to ComfyUI Registry
+      # 6. Delete the folder with the editor sources before packaging for ComfyUI Registry
+      - name: Remove miniPaint_src before registry upload
+        run: rm -rf ./miniPaint_src ./editor_static/bundle.js.map
+
+      # 7. Publish to ComfyUI Registry
       
       - name: Publish Custom Node
         uses: Comfy-Org/publish-node-action@v1
