@@ -1,4 +1,4 @@
-name: Publish to Comfy registry
+name: Build, Release and Publish
 on:
   workflow_dispatch:
   push:
@@ -8,17 +8,62 @@ on:
       - "pyproject.toml"
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
   publish-node:
-    name: Publish Custom Node to registry
+    name: Build and Publish Custom Node
     runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'DemonAlone' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 1. Extract version from pyproject.toml (e.g., 2.3.5)
+      - name: Get version from pyproject.toml
+        id: get_version
+        run: |
+          VERSION=$(grep '^version =' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      # 2. Install Node.js and build miniPaint
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build miniPaint bundle
+        working-directory: ./minipaint_src
+        run: |
+          npm ci
+          npm run build
+          cp dist/bundle.js ../editor_static/bundle.js
+          cp dist/bundle.js.map ../editor_static/bundle.js.map
+
+      # 3. Remove heavy sources before packaging to avoid bloating the release
+      - name: Clean up build files
+        run: rm -rf ./minipaint_src/node_modules
+
+      # 4.The bot saves the latest bundle.js into the main branch (for ComfyUI Manager)
+      - name: Commit built bundle to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add editor_static/bundle.js editor_static/bundle.js.map
+          git diff --staged --quiet || git commit -m "chore: build bundle.js for v${{ steps.get_version.outputs.version }} [skip ci]"
+          git push
+      # 5. Create GitHub Release (appears in the Releases tab on the right side of the repository)
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.get_version.outputs.version }}
+          name: Release v${{ steps.get_version.outputs.version }}
+          generate_release_notes: true
+
+      # 6. Publish to ComfyUI Registry
       
       - name: Publish Custom Node
         uses: Comfy-Org/publish-node-action@v1
