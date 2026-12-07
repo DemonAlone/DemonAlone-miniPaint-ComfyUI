@@ -36,7 +36,7 @@ jobs:
           node-version: '20'
 
       - name: Build miniPaint bundle
-        working-directory: ./minipaint_src
+        working-directory: ./miniPaint_src
         run: |
           npm ci
           npm run build
@@ -45,7 +45,7 @@ jobs:
 
       # 3. Remove heavy sources before packaging to avoid bloating the release
       - name: Clean up build files
-        run: rm -rf ./minipaint_src/node_modules
+        run: rm -rf ./miniPaint_src/node_modules
 
       # 4.The bot saves the latest bundle.js into the main branch (for ComfyUI Manager)
       - name: Commit built bundle to main
