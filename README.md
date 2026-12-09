@@ -34,8 +34,21 @@ Best for users who prefer a dedicated workspace with more screen space.
 - **Same Browser Only**: The "Edit" and "Save" functions only work if the editor is opened in the **same browser** where ComfyUI is running. If you copy the editor URL to a different browser, the link between them will be lost.
 - **Single Tab**: The extension is designed to use a single browser tab for editing. If you have multiple editor tabs open manually, only the one linked to the current session will receive images.
 
+## Why Comfy Registry may show `flagged`
+
+The extension ships a prebuilt `editor_static/bundle.js` compiled from vendored `miniPaint_src` in GitHub Actions. This avoids requiring Node.js and `npm` on the user's machine, which are fragile across platforms and break offline installs.
+
+Automated registry scans (`yara_scan`) flag `bundle.js` with generic network-pattern warnings (`info` severity) because it bundles a full browser image editor and its dependencies. Reformatting or linting `miniPaint_src` does not remove those patterns and would make rare upstream updates painful to diff.
+
+If you don't want to trust the prebuilt bundle, inspect `miniPaint_src/` and `.github/workflows/publish.yml`, or build `bundle.js` yourself with `npm ci && npm run build`.
+
+Upstream changes in `miniPaint_src` are limited to:
+
+- Modified: `config-menu.js`, `base-gui.js`, `save.js`
+- Removed: `quickload.js`, `quicksave.js` (non-functional in this integration)
+
 ## Credits
-- Based on [miniPaint](https://github.com/viliusle/miniPaint)
+- Based on [miniPaint](https://github.com/viliusle/miniPaint), v4.15.0.
 - Author of miniPaint ViliusL aka [viliusle](https://github.com/viliusle)
 - Some hint for menu from [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
 - Huge assistance from Google Gemini, DeepSeek, Qwen.
