@@ -42,8 +42,13 @@ Automated registry scans (`yara_scan`) flag `bundle.js` with generic network-pat
 
 If you don't want to trust the prebuilt bundle, inspect `miniPaint_src/` and `.github/workflows/publish.yml`, or build `bundle.js` yourself with `npm ci && npm run build`.
 
+Upstream changes in `miniPaint_src` are limited to:
+
+- Modified: `config-menu.js`, `base-gui.js`, `save.js`
+- Removed: `quickload.js`, `quicksave.js` (non-functional in this integration)
+
 ## Credits
-- Based on [miniPaint](https://github.com/viliusle/miniPaint)
+- Based on [miniPaint](https://github.com/viliusle/miniPaint), v4.15.0.
 - Author of miniPaint ViliusL aka [viliusle](https://github.com/viliusle)
 - Some hint for menu from [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
 - Huge assistance from Google Gemini, DeepSeek, Qwen.
