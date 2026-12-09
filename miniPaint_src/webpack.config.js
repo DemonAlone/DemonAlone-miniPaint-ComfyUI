@@ -45,6 +45,9 @@ module.exports = {
 			VERSION: JSON.stringify(require("./package.json").version)
 		}),
 	],
+	optimization: {
+		minimize: false,
+	},
 	devtool: "cheap-module-source-map",
 	devServer: {
 		// host: '0.0.0.0',
