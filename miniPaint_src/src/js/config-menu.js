@@ -222,6 +222,11 @@ const menuDefinition = [
 				target: 'image/rotate.rotate'
 			},
 			{
+				name: 'Skew',
+				ellipsis: true,
+				target: 'image/skew.skew'
+			},
+			{
 				name: 'Flip',
 				children: [
 					{
