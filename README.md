@@ -45,10 +45,10 @@ If you don't want to trust the prebuilt bundle, inspect `miniPaint_src/` and `.g
 Upstream changes in `miniPaint_src` are limited to:
 
 - Modified: `config-menu.js`, `base-gui.js`, `save.js`
-- Removed: `quickload.js`, `quicksave.js` (non-functional in this integration)
+- Removed: `quickload.js`, `quicksave.js` (non-functional in this integration), `CLAUDE.md` , `tools` folder.
 
 ## Credits
-- Based on [miniPaint](https://github.com/viliusle/miniPaint), v4.15.0.
+- Based on [miniPaint](https://github.com/viliusle/miniPaint), v4.16.0.
 - Author of miniPaint ViliusL aka [viliusle](https://github.com/viliusle)
 - Some hint for menu from [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
 - Huge assistance from Google Gemini, DeepSeek, Qwen.

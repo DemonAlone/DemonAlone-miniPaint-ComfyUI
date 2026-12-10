@@ -40,20 +40,24 @@ jobs:
         run: |
           npm ci
           npm run build
-          cp dist/bundle.js ../editor_static/bundle.js
-          cp dist/bundle.js.map ../editor_static/bundle.js.map
+          # Clear artifacts from previous build: chunk ID and wasm hash change
+          rm -f ../editor_static/bundle.js ../editor_static/bundle.js.map \
+             ../editor_static/*.bundle.js ../editor_static/*.bundle.js.map \
+             ../editor_static/*.wasm
+          # copy the entire dist: bundle + lazy chunks + wasm + maps
+          cp -r dist/. ../editor_static/
 
       # 3. Remove heavy sources before packaging to avoid bloating the release
       - name: Clean up build files
         run: rm -rf ./miniPaint_src/node_modules
 
-      # 4.The bot saves the latest bundle.js into the main branch (for ComfyUI Manager)
+      # 4. The bot saves the latest built files into the main branch (for ComfyUI Manager)
       - name: Commit built bundle to main
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add editor_static/bundle.js editor_static/bundle.js.map
-          git diff --staged --quiet || git commit -m "chore: build bundle.js for v${{ steps.get_version.outputs.version }} [skip ci]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editor_static
+          git diff --staged --quiet || git commit -m "chore: build miniPaint assets for v${{ steps.get_version.outputs.version }} [skip ci]"
           git push
       # 5. Create GitHub Release (appears in the Releases tab on the right side of the repository)
       - name: Create GitHub Release
