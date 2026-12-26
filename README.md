@@ -3,6 +3,12 @@
 
 <img width="1874" height="920" alt="miniPaint" src="https://github.com/user-attachments/assets/37af611a-9dc9-4a6f-994a-34a66d2fa6a0" />
 
+## ⚠️ Project Status: Maintenance Paused
+
+This project is no longer being actively updated.
+Since the release of **miniPaint** v5.0, the upstream project has significantly increased in size and complexity. This shift in architecture is no longer compatible with the "lightweight" and "minimalist" philosophy that this bridge was designed to provide.
+While the current version may still function, I will not be porting updates or fixing bugs moving forward.
+
 ## Features
 - **Context Menu Integration**: Right-click any node with an image and select "🖼️miniPaint".
 - **Bi-directional Sync**: Edit images in your browser and save them directly back to the ComfyUI `input/miniPaint` folder.
